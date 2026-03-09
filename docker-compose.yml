@@ -1,0 +1,114 @@
+#version: '3.8'
+#services:
+#  config-service:
+#    build: ./config-service
+#    container_name: config-service
+#    ports:
+#      - "9998:9998"
+#
+#  discovery-service:
+#    build: ./discovery-service
+#    container_name: discovery-service
+#    ports:
+#      - "8761:8761"
+#    depends_on:
+#      - config-service
+#
+#  gateway-service:
+#    build: ./gateway-service
+#    container_name: gateway-service
+#    ports:
+#      - "8888:8888"
+#    depends_on:
+#      - discovery-service
+#      - config-service
+#
+#  customer-service:
+#    build: ./customer-service
+#    container_name: customer-service
+#    ports:
+#      - "8081:8081"
+#    depends_on:
+#      - discovery-service
+#      - config-service
+#
+#  billing-service:
+#    build: ./billing-service
+#    container_name: billing-service
+#    ports:
+#      - "8083:8083"
+#    depends_on:
+#      - discovery-service
+#      - config-service
+#
+#  inventory-service:
+#    build: ./inventory-service
+#    container_name: inventory-service
+#    ports:
+#      - "8082:8082"
+#    depends_on:
+#      - discovery-service
+#      - config-service
+#
+#version: '3.8'
+
+networks:
+  microservices-net:   # réseau interne
+    driver: bridge
+
+services:
+  config-service:
+    build: ./config-service
+    container_name: config-service
+    ports:
+      - "9998:9998"
+    networks:
+      - microservices-net
+
+  discovery-service:
+    build: ./discovery-service
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-service
+    networks:
+      - microservices-net
+
+  gateway-service:
+    build: ./gateway-service
+    container_name: gateway-service
+    ports:
+      - "8888:8888"
+    depends_on:
+      - discovery-service
+      - config-service
+    networks:
+      - microservices-net
+
+  customer-service:
+    build: ./customer-service
+    container_name: customer-service
+    depends_on:
+      - discovery-service
+      - config-service
+    networks:
+      - microservices-net
+
+  billing-service:
+    build: ./billing-service
+    container_name: billing-service
+    depends_on:
+      - discovery-service
+      - config-service
+    networks:
+      - microservices-net
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: inventory-service
+    depends_on:
+      - discovery-service
+      - config-service
+    networks:
+      - microservices-net
